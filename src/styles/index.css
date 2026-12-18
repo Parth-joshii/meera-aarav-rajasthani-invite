@@ -1,0 +1,151 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-display: "Yatra One", "Cormorant Garamond", serif;
+  --font-body: "Cormorant Garamond", Georgia, serif;
+
+  --color-maroon: var(--maroon);
+  --color-maroon-deep: var(--maroon-deep);
+  --color-saffron: var(--saffron);
+  --color-marigold: var(--marigold);
+  --color-pink: var(--pink);
+  --color-teal: var(--teal);
+  --color-cream: var(--cream);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+}
+
+:root {
+  --maroon: oklch(38.1% 0.137 11);
+  --maroon-deep: oklch(25% 0.09 11);
+  --saffron: oklch(72.8% 0.164 59.8);
+  --marigold: oklch(76.6% 0.145 79.8);
+  --pink: oklch(62.5% 0.195 3.5);
+  --teal: oklch(53.2% 0.088 192.8);
+  --cream: oklch(97% 0.022 69.8);
+  --sky-purple: oklch(33% 0.13 320);
+  --fort-far: oklch(45% 0.13 355);
+  --fort-near: oklch(24% 0.08 8);
+  --dune-far: oklch(50% 0.14 45);
+  --dune-near: oklch(32% 0.1 30);
+
+  --gradient-sky: linear-gradient(
+    to bottom,
+    var(--sky-purple) 0%,
+    var(--pink) 38%,
+    var(--saffron) 68%,
+    var(--marigold) 100%
+  );
+  --gradient-sun: radial-gradient(
+    circle,
+    var(--cream) 0%,
+    var(--marigold) 55%,
+    var(--saffron) 100%
+  );
+  --shadow-sun: 0 0 120px 50px color-mix(in oklab, var(--marigold) 60%, transparent);
+
+  --gradient-haldi: linear-gradient(160deg, var(--marigold), var(--saffron));
+  --gradient-mehndi: linear-gradient(160deg, var(--teal), oklch(34% 0.07 195));
+  --gradient-sangeet: linear-gradient(160deg, var(--pink), var(--sky-purple));
+  --gradient-pheras: linear-gradient(160deg, var(--maroon), oklch(50% 0.16 35));
+  --gradient-reception: linear-gradient(160deg, var(--sky-purple), var(--maroon-deep));
+  --shadow-elegant: 0 24px 50px -24px color-mix(in oklab, var(--maroon-deep) 60%, transparent);
+
+  --mandala-1: var(--maroon);
+  --mandala-2: var(--teal);
+  --mandala-3: var(--pink);
+  --mandala-4: var(--marigold);
+
+  --background: var(--cream);
+  --foreground: oklch(27% 0.09 11);
+  --card: oklch(98.5% 0.012 70);
+  --card-foreground: oklch(27% 0.09 11);
+  --popover: oklch(98.5% 0.012 70);
+  --popover-foreground: oklch(27% 0.09 11);
+  --primary: var(--maroon);
+  --primary-foreground: var(--cream);
+  --secondary: var(--marigold);
+  --secondary-foreground: var(--maroon-deep);
+  --muted: oklch(93% 0.03 70);
+  --muted-foreground: oklch(43% 0.09 15);
+  --accent: var(--teal);
+  --accent-foreground: var(--cream);
+  --destructive: oklch(57.7% 0.245 27.325);
+  --destructive-foreground: var(--cream);
+  --border: oklch(76.6% 0.145 79.8 / 0.55);
+  --input: oklch(60% 0.12 60 / 0.6);
+  --ring: var(--teal);
+}
+
+.dark {
+  color-scheme: dark;
+  --mandala-1: var(--saffron);
+  --mandala-2: oklch(70% 0.1 192);
+  --background: var(--maroon-deep);
+  --foreground: var(--cream);
+  --card: oklch(31% 0.11 11);
+  --card-foreground: var(--cream);
+  --popover: oklch(31% 0.11 11);
+  --popover-foreground: var(--cream);
+  --primary: var(--marigold);
+  --primary-foreground: var(--maroon-deep);
+  --secondary: var(--saffron);
+  --secondary-foreground: var(--maroon-deep);
+  --muted: oklch(33% 0.09 11);
+  --muted-foreground: oklch(87% 0.05 70);
+  --accent: oklch(62% 0.1 192);
+  --accent-foreground: var(--maroon-deep);
+  --destructive: oklch(70.4% 0.191 22.216);
+  --destructive-foreground: var(--cream);
+  --border: oklch(76.6% 0.145 79.8 / 0.4);
+  --input: oklch(76.6% 0.145 79.8 / 0.55);
+  --ring: var(--marigold);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-body);
+    font-size: 1.25rem;
+    line-height: 1.5;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    line-height: 1.15;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--ring);
+    outline-offset: 3px;
+  }
+}
